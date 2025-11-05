@@ -41,4 +41,4 @@ COPY ./tests /app/tests
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync
 
-CMD ["uvicorn", "main:app", "--workers", "4", "--port", "8080"]
+CMD ["uvicorn", "app.app:app", "--workers", "4", "--port", "8080"]
