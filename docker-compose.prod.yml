@@ -1,0 +1,19 @@
+services:
+  app:
+    image: sawirstudio/realworld-fastapi:latest
+    networks:
+      - caddy
+    labels:
+      caddy: "realworld-fastapi.sawirstudio.com"
+      caddy.reverse_proxy: "{{ upstreams 8080 }}"
+    healthcheck:
+      test: test ! -f /tmp/drain && curl -f http://127.0.0.1:8000/up
+      interval: 5s
+      retries: 10
+      timeout: 2s
+    environment:
+      DATABASE_URL: postgresql://1c2ecc12ve21ece1:asdkljcalskdjcal@db:5432/realworldfastapi
+
+networks:
+  caddy:
+    external: true

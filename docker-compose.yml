@@ -1,0 +1,7 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sawirstudio/realworld-fastapi:latest
+    platform: linux/amd64
